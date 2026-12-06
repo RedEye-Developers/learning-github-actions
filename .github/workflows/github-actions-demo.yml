@@ -1,9 +1,36 @@
 name: learning-github-actions
 run-name: learning-gha
-on: [workflow_dispatch]
+on: [workflow_dispatcher]
 jobs: 
   test-checkout:
     runs-on: ubuntu-latest
     steps:
+    - name: Checkout
+      uses: actions/checkout@v7.0.1
+      
     - name: list-files
       run: ls -a
+
+    - name: upload-files
+      uses: actions/upload-artifact@v7
+      with:
+        name: test-art
+        path: /src
+
+  artifact-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: download-files
+        uses: actions/download-artifact@v8
+        with:
+          name: test-art
+        run: ls -a
+
+      - name: list-files
+        run: ls -a
+
+  non-artifact-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: list-files
+        run: ls -a
